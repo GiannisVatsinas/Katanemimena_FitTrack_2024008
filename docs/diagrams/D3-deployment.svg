@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 910" width="1560" height="910" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#166534"/>
+    </marker>
+  </defs>
+
+  <rect width="1560" height="910" fill="#ffffff"/>
+
+  <text x="30" y="52" font-size="28" font-weight="700" fill="#0f172a">D3 · Deployment / Node — FitTrack</text>
+  <text x="30" y="82" font-size="16" fill="#475569">Πού εκτελείται κάθε διεργασία, ποιες θύρες και πρωτόκολλα χρησιμοποιούνται, και ποια εξάρτηση μπορεί να καθυστερήσει ή να αποτύχει</text>
+
+  <!-- ===== Docker host ===== -->
+  <rect x="300" y="120" width="1230" height="710" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+  <rect x="320" y="106" width="300" height="30" rx="6" fill="#334155"/>
+  <text x="334" y="127" font-size="15" font-weight="700" fill="#ffffff">Docker host · docker compose up</text>
+
+  <!-- network -->
+  <rect x="330" y="160" width="1170" height="640" rx="14" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="350" y="190" font-size="15" font-weight="700" fill="#475569">bridge network: fittrack-net</text>
+  <text x="350" y="212" font-size="14" fill="#64748b">εσωτερικό DNS ονομάτων: app · postgres-db · external-mock</text>
+
+  <!-- ===== Client ===== -->
+  <rect x="30" y="396" width="210" height="128" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <rect x="52" y="414" width="44" height="32" rx="4" fill="none" stroke="#334155" stroke-width="2"/>
+  <line x1="52" y1="422" x2="96" y2="422" stroke="#334155" stroke-width="2"/>
+  <text x="108" y="438" font-size="18" font-weight="700" fill="#0f172a">Browser</text>
+  <text x="52" y="472" font-size="14" fill="#334155">Επισκέπτης · Trainee</text>
+  <text x="52" y="494" font-size="14" fill="#334155">Trainer</text>
+  <text x="52" y="514" font-size="12.5" fill="#64748b">client node (εκτός host)</text>
+
+  <!-- client -> app -->
+  <line x1="242" y1="460" x2="438" y2="460" stroke="#334155" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="278" y="447" width="44" height="26" rx="6" fill="#1f4e79"/>
+  <text x="300" y="465" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">8080</text>
+  <text x="383" y="448" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle" stroke="#f8fafc" stroke-width="5" paint-order="stroke">HTTP</text>
+  <text x="383" y="484" font-size="12.5" fill="#334155" text-anchor="middle" stroke="#f8fafc" stroke-width="5" paint-order="stroke">HTML/JSON</text>
+  <text x="383" y="501" font-size="12.5" fill="#334155" text-anchor="middle" stroke="#f8fafc" stroke-width="5" paint-order="stroke">+ JWT</text>
+
+  <!-- ===== App container ===== -->
+  <rect x="440" y="240" width="380" height="500" rx="12" fill="#e8f0fa" stroke="#1f4e79" stroke-width="2.5"/>
+  <path d="M440,284 L440,252 Q440,240 452,240 L808,240 Q820,240 820,252 L820,284 z" fill="#1f4e79"/>
+  <text x="462" y="269" font-size="16" font-weight="700" fill="#ffffff">container: app</text>
+  <text x="462" y="314" font-size="19" font-weight="700" fill="#1f4e79">FitTrack Core</text>
+  <text x="462" y="338" font-size="14" fill="#1e293b">Spring Boot 3.5 · Java 21 (JRE)</text>
+  <text x="462" y="362" font-size="14" fill="#1e293b">build: ./fittrack-core (Dockerfile)</text>
+  <text x="462" y="386" font-size="14" fill="#1e293b">listens: <tspan font-weight="700">:8080</tspan></text>
+  <line x1="462" y1="402" x2="798" y2="402" stroke="#9db6d3" stroke-width="1.4"/>
+  <text x="462" y="428" font-size="14" font-weight="700" fill="#1f4e79">Ρυθμίσεις από env (.env)</text>
+  <text x="462" y="452" font-size="13" fill="#1e293b" font-family="Consolas, monospace">DATABASE_URL</text>
+  <text x="462" y="472" font-size="13" fill="#1e293b" font-family="Consolas, monospace">POSTGRES_USER / POSTGRES_PASSWORD</text>
+  <text x="462" y="492" font-size="13" fill="#1e293b" font-family="Consolas, monospace">EXTERNAL_API_BASE_URL</text>
+  <text x="462" y="512" font-size="13" fill="#1e293b" font-family="Consolas, monospace">EXTERNAL_API_KEY</text>
+  <line x1="462" y1="530" x2="798" y2="530" stroke="#9db6d3" stroke-width="1.4"/>
+  <text x="462" y="556" font-size="14" font-weight="700" fill="#1f4e79">Σειρά εκκίνησης (depends_on)</text>
+  <text x="462" y="580" font-size="13.5" fill="#1e293b">postgres-db → service_healthy</text>
+  <text x="462" y="602" font-size="13.5" fill="#1e293b">external-mock → service_started</text>
+  <line x1="462" y1="620" x2="798" y2="620" stroke="#9db6d3" stroke-width="1.4"/>
+  <text x="462" y="646" font-size="14" font-weight="700" fill="#1f4e79">Health check (σχεδιάζεται)</text>
+  <text x="462" y="670" font-size="13" fill="#1e293b" font-family="Consolas, monospace">GET /actuator/health</text>
+  <text x="462" y="694" font-size="13.5" fill="#1e293b">ελέγχει app + σύνδεση DB,</text>
+  <text x="462" y="714" font-size="13.5" fill="#1e293b">όχι τη διαθεσιμότητα του external API</text>
+
+  <!-- ===== DB container ===== -->
+  <rect x="1110" y="230" width="360" height="222" rx="12" fill="#eaf6ee" stroke="#166534" stroke-width="2.5"/>
+  <path d="M1110,274 L1110,242 Q1110,230 1122,230 L1458,230 Q1470,230 1470,242 L1470,274 z" fill="#166534"/>
+  <text x="1130" y="259" font-size="16" font-weight="700" fill="#ffffff">container: postgres-db</text>
+  <text x="1130" y="302" font-size="19" font-weight="700" fill="#166534">PostgreSQL 16</text>
+  <text x="1130" y="326" font-size="14" fill="#14532d">image: postgres:16-alpine</text>
+  <text x="1130" y="350" font-size="14" fill="#14532d">listens: <tspan font-weight="700">:5432</tspan> · database: fittrack</text>
+  <text x="1130" y="374" font-size="14" fill="#14532d">healthcheck: pg_isready · κάθε 5s</text>
+  <text x="1130" y="398" font-size="14" fill="#14532d">διακριτή διεργασία = remote DB</text>
+  <text x="1130" y="426" font-size="12.5" fill="#64748b">θύρα 5432 εκτεθειμένη και στο host (μόνο dev)</text>
+
+  <!-- volume -->
+  <line x1="1290" y1="454" x2="1290" y2="478" stroke="#166534" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M1190,490 L1190,528 A100,12 0 0 0 1390,528 L1390,490" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+  <ellipse cx="1290" cy="490" rx="100" ry="12" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+  <text x="1290" y="522" font-size="13.5" font-weight="600" fill="#166534" text-anchor="middle">volume: postgres-data</text>
+  <text x="1290" y="560" font-size="12.5" fill="#64748b" text-anchor="middle">δεδομένα διατηρούνται μετά από restart</text>
+
+  <!-- app -> db -->
+  <line x1="822" y1="320" x2="1108" y2="320" stroke="#166534" stroke-width="2.5" marker-end="url(#arrG)" marker-start="url(#arrG)"/>
+  <text x="965" y="306" font-size="14.5" font-weight="700" fill="#166534" text-anchor="middle">JDBC / TCP · :5432</text>
+  <text x="965" y="342" font-size="13" fill="#14532d" text-anchor="middle">connection pool (Spring Boot)</text>
+  <text x="965" y="362" font-size="13" fill="#b91c1c" text-anchor="middle">⚠ αν πέσει: η εφαρμογή δεν</text>
+  <text x="965" y="380" font-size="13" fill="#b91c1c" text-anchor="middle">εξυπηρετεί αιτήματα με δεδομένα</text>
+
+  <!-- ===== External mock ===== -->
+  <text x="1470" y="598" font-size="13" font-weight="700" fill="#b45309" text-anchor="end">εκτός trust boundary · black-box</text>
+  <rect x="1110" y="608" width="360" height="180" rx="12" fill="#fff4e5" stroke="#b45309" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <rect x="1112" y="610" width="356" height="40" rx="10" fill="#b45309"/>
+  <text x="1130" y="636" font-size="16" font-weight="700" fill="#ffffff">container: external-mock</text>
+  <text x="1130" y="676" font-size="14" fill="#7c2d12">Java 21 · Spring Boot (mock)</text>
+  <text x="1130" y="700" font-size="14" fill="#7c2d12">listens: <tspan font-weight="700">:8081</tspan> · auth: X-API-Key</text>
+  <text x="1130" y="726" font-size="13" fill="#7c2d12" font-family="Consolas, monospace">GET  /api/v1/exercises</text>
+  <text x="1130" y="746" font-size="13" fill="#7c2d12" font-family="Consolas, monospace">POST /api/v1/calendar/events</text>
+  <text x="1130" y="766" font-size="13" fill="#7c2d12" font-family="Consolas, monospace">GET  /health</text>
+
+  <!-- app -> mock -->
+  <line x1="822" y1="690" x2="1108" y2="690" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrO)"/>
+  <text x="965" y="676" font-size="14.5" font-weight="700" fill="#b45309" text-anchor="middle">HTTP / JSON · :8081</text>
+  <text x="965" y="712" font-size="13" fill="#7c2d12" text-anchor="middle">header X-API-Key</text>
+  <text x="965" y="732" font-size="13" fill="#7c2d12" text-anchor="middle">timeout: connect 2s · read 3s</text>
+  <text x="965" y="752" font-size="13" fill="#7c2d12" text-anchor="middle">retry ≤ 2 μόνο στο GET</text>
+  <text x="965" y="774" font-size="13" fill="#b91c1c" text-anchor="middle">⚠ μπορεί να καθυστερήσει / πέσει</text>
+
+  <!-- ===== Legend ===== -->
+  <rect x="30" y="848" width="1500" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="50" y1="872" x2="100" y2="872" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="110" y="877" font-size="14" fill="#334155">κλήση μέσω δικτύου</text>
+  <rect x="270" y="860" width="44" height="24" rx="6" fill="#1f4e79"/>
+  <text x="292" y="877" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">port</text>
+  <text x="324" y="877" font-size="14" fill="#334155">θύρα που εκτίθεται στο host</text>
+  <rect x="560" y="860" width="44" height="24" rx="5" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="614" y="877" font-size="14" fill="#334155">Docker network</text>
+  <rect x="770" y="860" width="44" height="24" rx="5" fill="#fff4e5" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="824" y="877" font-size="14" fill="#334155">εξωτερική υπηρεσία (black-box)</text>
+  <text x="1080" y="877" font-size="14" fill="#b91c1c">⚠</text>
+  <text x="1102" y="877" font-size="14" fill="#334155">εξάρτηση που μπορεί να καθυστερήσει / αποτύχει</text>
+</svg>

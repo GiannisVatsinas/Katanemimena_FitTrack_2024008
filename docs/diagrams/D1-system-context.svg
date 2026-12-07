@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1540 820" width="1540" height="820" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#166534"/>
+    </marker>
+    <g id="person">
+      <circle cx="0" cy="-14" r="9" fill="none" stroke="#334155" stroke-width="2.2"/>
+      <path d="M-15,16 Q-15,-2 0,-2 Q15,-2 15,16" fill="none" stroke="#334155" stroke-width="2.2"/>
+    </g>
+  </defs>
+
+  <rect width="1540" height="820" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#0f172a">D1 · System Context — FitTrack</text>
+  <text x="40" y="82" font-size="16" fill="#475569">Ποιοι χρησιμοποιούν το σύστημα, τι βρίσκεται εντός και εκτός ορίων, και ποιες επικοινωνίες περνούν από το δίκτυο</text>
+
+  <!-- ===== Actors ===== -->
+  <g>
+    <rect x="40" y="190" width="290" height="104" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <use href="#person" x="80" y="242"/>
+    <text x="110" y="228" font-size="18" font-weight="700" fill="#0f172a">Επισκέπτης</text>
+    <text x="110" y="252" font-size="14" fill="#475569">(Anonymous)</text>
+    <text x="110" y="276" font-size="14" fill="#334155">αναζήτηση trainers · εγγραφή</text>
+  </g>
+  <g>
+    <rect x="40" y="350" width="290" height="104" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <use href="#person" x="80" y="402"/>
+    <text x="110" y="388" font-size="18" font-weight="700" fill="#0f172a">Χρήστης</text>
+    <text x="110" y="412" font-size="14" fill="#475569">(Trainee)</text>
+    <text x="110" y="436" font-size="14" fill="#334155">κράτηση · πρόοδος · στόχοι</text>
+  </g>
+  <g>
+    <rect x="40" y="510" width="290" height="104" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <use href="#person" x="80" y="562"/>
+    <text x="110" y="548" font-size="18" font-weight="700" fill="#0f172a">Trainer</text>
+    <text x="110" y="572" font-size="14" fill="#475569">(Trainer)</text>
+    <text x="110" y="596" font-size="14" fill="#334155">διαθεσιμότητα · έγκριση · πλάνα</text>
+  </g>
+
+  <g transform="translate(70,0)">
+  <!-- ===== Trust boundary ===== -->
+  <rect x="440" y="130" width="460" height="600" rx="18" fill="#f8fbff" stroke="#1f4e79" stroke-width="2.5" stroke-dasharray="12 8"/>
+  <rect x="460" y="116" width="300" height="28" rx="6" fill="#1f4e79"/>
+  <text x="472" y="136" font-size="15" font-weight="700" fill="#ffffff">Trust boundary · Σύστημα FitTrack</text>
+
+  <!-- Core app -->
+  <rect x="500" y="200" width="380" height="230" rx="14" fill="#e8f0fa" stroke="#1f4e79" stroke-width="2.5"/>
+  <text x="690" y="238" font-size="21" font-weight="700" fill="#1f4e79" text-anchor="middle">FitTrack Core</text>
+  <text x="690" y="262" font-size="15" fill="#1f4e79" text-anchor="middle">Java 21 · Spring Boot 3.5</text>
+  <line x1="530" y1="278" x2="850" y2="278" stroke="#9db6d3" stroke-width="1.5"/>
+  <text x="530" y="306" font-size="15" fill="#1e293b">• Web UI + REST API (OpenAPI)</text>
+  <text x="530" y="332" font-size="15" fill="#1e293b">• Spring Security · JWT · ρόλοι</text>
+  <text x="530" y="358" font-size="15" fill="#1e293b">• Κανόνες κρατήσεων (BR1–BR3)</text>
+  <text x="530" y="384" font-size="15" fill="#1e293b">• @Transactional συναλλαγές</text>
+  <text x="530" y="410" font-size="15" fill="#1e293b">• ExternalFitnessPort → Adapter</text>
+
+  <!-- DB -->
+  <g>
+    <path d="M540,540 L540,650 A150,22 0 0 0 840,650 L840,540" fill="#eaf6ee" stroke="#166534" stroke-width="2.5"/>
+    <ellipse cx="690" cy="540" rx="150" ry="22" fill="#d5eedd" stroke="#166534" stroke-width="2.5"/>
+    <text x="690" y="598" font-size="20" font-weight="700" fill="#166534" text-anchor="middle">PostgreSQL 16</text>
+    <text x="690" y="622" font-size="15" fill="#166534" text-anchor="middle">διακριτή διεργασία (remote DB)</text>
+    <text x="690" y="646" font-size="14" fill="#166534" text-anchor="middle">users · appointments · progress …</text>
+  </g>
+
+  <!-- Core -> DB -->
+  <line x1="690" y1="432" x2="690" y2="512" stroke="#166534" stroke-width="2.5" marker-end="url(#arrG)" marker-start="url(#arrG)"/>
+  <rect x="704" y="456" width="132" height="26" rx="5" fill="#ffffff" stroke="#166534" stroke-width="1.2"/>
+  <text x="770" y="474" font-size="14" font-weight="600" fill="#166534" text-anchor="middle">JDBC / TCP</text>
+
+  <!-- ===== External ===== -->
+  <rect x="1120" y="236" width="300" height="190" rx="14" fill="#fff4e5" stroke="#b45309" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="1270" y="274" font-size="19" font-weight="700" fill="#92400e" text-anchor="middle">External Fitness &amp;</text>
+  <text x="1270" y="298" font-size="19" font-weight="700" fill="#92400e" text-anchor="middle">Calendar API</text>
+  <text x="1270" y="324" font-size="15" fill="#92400e" text-anchor="middle">black-box · τρίτο σύστημα</text>
+  <line x1="1145" y1="340" x2="1395" y2="340" stroke="#e6b980" stroke-width="1.5"/>
+  <text x="1270" y="366" font-size="14" fill="#7c2d12" text-anchor="middle">δημοσιευμένο REST contract</text>
+  <text x="1270" y="390" font-size="14" fill="#7c2d12" text-anchor="middle">απαιτεί X-API-Key</text>
+  <text x="1270" y="412" font-size="14" fill="#7c2d12" text-anchor="middle">εκτός trust boundary</text>
+
+  <!-- Core -> External: GET -->
+  <line x1="882" y1="282" x2="1118" y2="282" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrO)"/>
+  <text x="1010" y="270" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle" stroke="#ffffff" stroke-width="6" paint-order="stroke">GET /exercises</text>
+  <!-- Core -> External: POST -->
+  <line x1="882" y1="372" x2="1118" y2="372" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrO)"/>
+  <text x="1010" y="360" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle" stroke="#ffffff" stroke-width="6" paint-order="stroke">POST /calendar/events</text>
+  <text x="1010" y="324" font-size="13" fill="#92400e" text-anchor="middle" stroke="#ffffff" stroke-width="6" paint-order="stroke">HTTP/JSON · X-API-Key</text>
+
+  <!-- Risk callout -->
+  <rect x="1120" y="450" width="300" height="118" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="1138" y="478" font-size="15" font-weight="700" fill="#b91c1c">⚠ Σημείο αστοχίας</text>
+  <text x="1138" y="502" font-size="14" fill="#7f1d1d">μπορεί να καθυστερήσει ή να πέσει</text>
+  <text x="1138" y="524" font-size="14" fill="#7f1d1d">timeout: connect 2s · read 3s</text>
+  <text x="1138" y="546" font-size="14" fill="#7f1d1d">retry ≤ 2 μόνο στο GET, όχι στο POST</text>
+
+  </g>
+  <!-- ===== Actors -> Core ===== -->
+  <path d="M332,242 L480,242 L480,270 L568,270" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M332,402 L490,402 L490,315 L568,315" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M332,562 L500,562 L500,360 L568,360" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="344" y="232" font-size="13.5" fill="#334155">HTTPS · χωρίς token</text>
+  <text x="344" y="392" font-size="13.5" fill="#334155">HTTPS · JWT</text>
+  <text x="344" y="552" font-size="13.5" fill="#334155">HTTPS · JWT</text>
+
+  <!-- ===== Legend ===== -->
+  <rect x="40" y="752" width="1460" height="50" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="62" y1="777" x2="112" y2="777" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="122" y="782" font-size="14" fill="#334155">κλήση μέσω δικτύου</text>
+  <rect x="300" y="765" width="42" height="24" rx="5" fill="none" stroke="#1f4e79" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="352" y="782" font-size="14" fill="#334155">όριο εμπιστοσύνης (δικό μας σύστημα)</text>
+  <rect x="640" y="765" width="42" height="24" rx="5" fill="#fff4e5" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="692" y="782" font-size="14" fill="#334155">εξωτερικό / μη ελεγχόμενο σύστημα</text>
+  <rect x="980" y="765" width="42" height="24" rx="5" fill="#eaf6ee" stroke="#166534" stroke-width="2"/>
+  <text x="1032" y="782" font-size="14" fill="#334155">αποθήκευση δεδομένων</text>
+</svg>
